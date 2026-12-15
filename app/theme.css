@@ -16,6 +16,46 @@ html {
   }
 }
 
+/* ------------------------------------------------------------------ *
+ * LE CARRÉ BLEU AU CLIC — Mag : « quand je clique sur un bouton ou sur
+ * une image, il y a un carré bleu ».
+ *
+ * DEUX CHOSES LE PROVOQUENT, et elles ne se soignent pas pareil.
+ *
+ * 1. LE FLASH DU DOIGT, sur téléphone et tablette. Les navigateurs
+ *    mobiles peignent un rectangle translucide sur ce qu'on touche, le
+ *    temps de l'appui. C'est purement décoratif : on l'enlève partout,
+ *    sans rien perdre.
+ *
+ * 2. L'ANNEAU DE FOCUS, qui reste après un clic de souris. Celui-là ne
+ *    s'enlève PAS n'importe comment. C'est la seule chose qui dit où
+ *    l'on en est quand on navigue au clavier — et quelqu'un qui se
+ *    déplace à la touche Tab, sans souris, perdrait le fil du site.
+ *    Le supprimer d'un bloc est le réflexe qu'on trouve partout sur
+ *    internet, et c'est une faute d'accessibilité.
+ *
+ *    `:focus-visible` fait exactement la distinction qu'il faut : le
+ *    navigateur ne l'applique QUE lorsque le focus vient du clavier,
+ *    jamais d'un clic ni d'un doigt. On efface donc l'anneau du clic,
+ *    et on le garde pour la tabulation — en mieux qu'avant, dans le
+ *    rose de la maison plutôt que dans le bleu du navigateur.
+ * ------------------------------------------------------------------ */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Le clic et le doigt : plus rien. */
+.cava-root :focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Le clavier : un anneau net, à la couleur du site. */
+.cava-root :focus-visible {
+  outline: 2px solid var(--cava-pink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .cava-root {
   /* Palette relevée sur cavadaliga.webflow.io */
   /* Le fond : un rose tres pale, et non un creme.
