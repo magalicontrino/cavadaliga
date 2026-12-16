@@ -18,3 +18,8 @@ next-env.d.ts
 # les codes de paiement PagoPA. Rien de tout ça ne doit pouvoir partir sur
 # GitHub par un `git add -A` distrait.
 /facture/
+
+# L'espace prive (page admin + copies des factures) — JAMAIS dans le depot non
+# plus. Il vit a cote du site, pas dedans : rien de ce dossier n'est construit
+# par `next build`, donc rien ne part sur GitHub Pages.
+/admin/
