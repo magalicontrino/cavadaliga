@@ -10,11 +10,15 @@ import { useI18n, type Lang } from './i18n';
  * meme pastille, meme capitale espacee. Les deux lignes forment donc un bloc,
  * l'une sous l'autre sur tous les ecrans.
  *
+ * ELLE OUVRE UNE AUTRE FENETRE. Mag : « il faut que ca ouvre une autre
+ * fenetre pour remplir sur admin ». C'est le coeur de l'affaire, et j'avais
+ * cherche trop loin : le site ne doit pas disparaitre derriere l'intendance.
+ * Elle coche, elle note, elle revient — les deux restent ouverts cote a cote.
+ *
  * La pastille mene DIRECTEMENT a l'application Apps Script, pas a la page
- * `/admin` du site. Mag est passee par celle-ci et n'en voulait pas : une
- * page d'attente, meme d'une demi-seconde, n'a rien a faire entre elle et sa
- * propre maison. `/admin` reste en place pour l'adresse qu'on tape de
- * memoire ; d'ici, on saute l'etape.
+ * `/admin` du site : une page d'attente, meme d'une demi-seconde, n'a rien a
+ * faire entre elle et sa propre maison. `/admin` reste en place pour
+ * l'adresse qu'on tape de memoire ; d'ici, on saute l'etape.
  *
  * Le lien ne mene a rien de prive : c'est Google qui demande la connexion. Un
  * visiteur qui clique par curiosite tombe sur un ecran de connexion et
@@ -35,6 +39,8 @@ export default function AdminLink() {
   return (
     <a
       href={INTENDANCE}
+      target="_blank"
+      rel="noopener noreferrer"
       title={TITRES[lang]}
       className="cava-navlink group flex items-center gap-2 uppercase tracking-[0.16em]"
     >
