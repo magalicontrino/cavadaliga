@@ -1,6 +1,6 @@
 'use client';
 
-import { withBase } from './data';
+import { INTENDANCE } from './intendance';
 import { useI18n, type Lang } from './i18n';
 
 /**
@@ -10,8 +10,13 @@ import { useI18n, type Lang } from './i18n';
  * meme pastille, meme capitale espacee. Les deux lignes forment donc un bloc,
  * l'une sous l'autre sur tous les ecrans.
  *
- * Le lien ne mene a rien de prive : `/admin` est une page qui renvoie vers
- * l'application Apps Script, et c'est Google qui demande la connexion. Un
+ * La pastille mene DIRECTEMENT a l'application Apps Script, pas a la page
+ * `/admin` du site. Mag est passee par celle-ci et n'en voulait pas : une
+ * page d'attente, meme d'une demi-seconde, n'a rien a faire entre elle et sa
+ * propre maison. `/admin` reste en place pour l'adresse qu'on tape de
+ * memoire ; d'ici, on saute l'etape.
+ *
+ * Le lien ne mene a rien de prive : c'est Google qui demande la connexion. Un
  * visiteur qui clique par curiosite tombe sur un ecran de connexion et
  * s'arrete la. Rien a cacher ici, donc, et rien a proteger : le mot peut etre
  * visible.
@@ -29,7 +34,7 @@ export default function AdminLink() {
   const { lang } = useI18n();
   return (
     <a
-      href={withBase('/admin')}
+      href={INTENDANCE}
       title={TITRES[lang]}
       className="cava-navlink group flex items-center gap-2 uppercase tracking-[0.16em]"
     >
