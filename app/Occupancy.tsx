@@ -161,7 +161,7 @@ const SEJOURS: Sejour[] = [
    * garde-fou voulu : un nom inconnu doit arreter le build, jamais tomber en
    * silence chez les amis.
    */
-  { label: 'Mag et Steph', qui: ['Mag', 'Stéphane'], start: '2026-12-28', end: '2027-01-08' },
+  { label: 'Mag et Steph', qui: ['Mag', 'Stéphane'], start: '2026-12-28', end: '2027-01-07' },
   /*
    * 2027 ENTRE DANS LE CALENDRIER, et c'est la premiere entree qui saute
    * d'annee : la plage navigable se deduit des sejours eux-memes, elle s'etend
