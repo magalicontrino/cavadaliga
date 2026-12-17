@@ -24,6 +24,9 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   interactiveWidget: 'resizes-content',
+  // La barre d'etat prend la couleur de l'en-tete : pose sur l'ecran d'accueil,
+  // le site s'ouvre d'un seul tenant au lieu de flotter dans un cadre clair.
+  themeColor: '#2e2d2d',
 };
 
 export const metadata: Metadata = {
@@ -34,6 +37,29 @@ export const metadata: Metadata = {
   // ceux qu'on y accueille. Le premier mot qu'on lit ne doit pas mentir.
   description:
     "La maison de famille à Cava d'Aliga, hameau marin de Scicli, province de Raguse. Infos pratiques, nos adresses, la région et le voyage — pour ceux qu'on y accueille.",
+  /*
+   * POSE SUR L'ECRAN D'ACCUEIL, LE SITE S'OUVRE COMME UNE APPLICATION.
+   * `capable` est ce qui dit a iOS d'ouvrir l'icone en plein ecran, sans barre
+   * d'adresse ni onglets ; `title` est le nom ecrit sous l'icone, qui serait
+   * sinon le titre complet de la page, tronque au milieu d'un mot.
+   * Le manifeste (app/manifest.ts) fait le meme travail cote Android, et Next
+   * pose son <link rel="manifest"> tout seul.
+   */
+  appleWebApp: {
+    capable: true,
+    title: "Cava d'Aliga",
+    statusBarStyle: 'default',
+  },
+  /*
+   * LA BALISE QUE NEXT N'ECRIT PLUS. `appleWebApp.capable` produit desormais la
+   * balise normalisee `mobile-web-app-capable` et plus l'ancienne, prefixee
+   * `apple-`. Safari recent lit le manifeste et ouvre bien en plein ecran, mais
+   * les iPhone d'avant iOS 16.4 ne connaissent QUE l'ancienne : sans elle, le
+   * site se pose sur l'ecran d'accueil comme un simple marque-page, avec la
+   * barre d'adresse. On garde donc les deux. Deux balises ne se contredisent
+   * pas, et c'est le genre de detail qu'on ne peut pas tester ici.
+   */
+  other: { 'apple-mobile-web-app-capable': 'yes' },
 };
 
 /*
