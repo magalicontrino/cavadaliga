@@ -4,6 +4,7 @@ import ContactCta from './ContactCta';
 import Marquee from './Marquee';
 import Icon, { type IconName } from './Icon';
 import PersoLink from './PersoLink';
+import AdminLink from './AdminLink';
 import { NAV, withBase } from './data';
 import { useI18n, LangSwitcher } from './i18n';
 
@@ -69,7 +70,14 @@ export default function Footer() {
         {/* Bas de footer — les langues y sont sur TOUS les ecrans : c'est le
             point de chute commun, celui qu'on trouve sans chercher. */}
         <div className="mt-12 flex flex-col gap-6 text-[12px] sm:flex-row sm:items-center sm:justify-between" style={{ color: 'var(--cava-muted)' }}>
-          <PersoLink />
+          {/* Le copyright et l'admin forment un bloc : Mag voulait l'entree
+              « en dessous », et sur grand ecran la rangee passe en ligne —
+              sans ce groupe, « Admin » serait parti se ranger a cote de la
+              bibliographie au lieu de rester sous son voisin. */}
+          <div className="flex flex-col items-start gap-2">
+            <PersoLink />
+            <AdminLink />
+          </div>
           {/*
             LA BIBLIOGRAPHIE, ET POURQUOI ELLE N'EST PAS DANS LA RANGEE DE
             PICTOS. Mag voulait le lien au pied de page avec l'asterisque —
